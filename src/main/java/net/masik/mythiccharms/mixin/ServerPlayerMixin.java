@@ -1,5 +1,7 @@
 package net.masik.mythiccharms.mixin;
 
+import dev.emi.trinkets.api.TrinketsApi;
+import net.masik.mythiccharms.item.ModItems;
 import net.masik.mythiccharms.particle.ModParticles;
 import net.masik.mythiccharms.util.BattleFuryHelper;
 import net.masik.mythiccharms.util.CharmHelper;
@@ -9,7 +11,10 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.network.packet.s2c.play.OverlayMessageS2CPacket;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.random.Random;
@@ -71,7 +76,7 @@ public abstract class ServerPlayerMixin {
             player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 4, 0,
                     false, false, false));
 
-            //AdvancementsHelper.grantAdvancement(player, new Identifier("mythic_charms:story/charm_feathered_grace"));
+            //AdvancementsHelper.grantAdvancement(player, Identifier.of("mythic_charms:story/charm_feathered_grace"));
 
             //PARTICLE
             Random random = Random.create();
@@ -221,6 +226,11 @@ public abstract class ServerPlayerMixin {
 
 
         if (player.isSneaking()) {
+            player.setNoGravity(false);
+            return;
+        }
+
+        if (player.getWorld().getRegistryKey().getValue().getNamespace().equals("starry_skies")) {
             player.setNoGravity(false);
             return;
         }

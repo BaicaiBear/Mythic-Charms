@@ -322,5 +322,7 @@
 	"text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationClimbersPathAndHighBoundsEnabled": "Charm Combination Climbers Path And High Bounds Enabled",
 	"text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationEchoingWrathAndBlazingEmbraceEnabled": "Charm Combination Echoing Wrath And Blazing Embrace Enabled",
 	"text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationEchoingWrathAndBattleFuryEnabled": "Charm Combination Echoing Wrath And Battle Fury Enabled",
-	"text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationQuietPresenceAndFeatheredGraceEnabled": "Charm Combination Quiet Presence And Feathered Grace Enabled"
+	"text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationQuietPresenceAndFeatheredGraceEnabled": "Charm Combination Quiet Presence And Feathered Grace Enabled",
+
+	"enchantment.mythiccharms.eternal_grip": "Eternal Grip"
 }

@@ -4,7 +4,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.particle.DefaultParticleType;
+import net.minecraft.particle.SimpleParticleType;
+import org.jetbrains.annotations.Nullable;
 
 public class CharmEquipParticle extends SpriteBillboardParticle {
 
@@ -41,16 +42,16 @@ public class CharmEquipParticle extends SpriteBillboardParticle {
     }
 
     @Environment(EnvType.CLIENT)
-    public static class Factory implements ParticleFactory<DefaultParticleType> {
+    public static class Factory implements ParticleFactory<SimpleParticleType> {
         private final SpriteProvider spriteProvider;
 
         public Factory(SpriteProvider spriteSet) {
             this.spriteProvider = spriteSet;
         }
 
-        public Particle createParticle(DefaultParticleType particleType, ClientWorld level, double x, double y, double z,
-                                       double dx, double dy, double dz) {
-            return new CharmEquipParticle(level, x, y, z, dx, dy, dz, spriteProvider);
+        @Override
+        public @Nullable Particle createParticle(SimpleParticleType parameters, ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+            return new CharmEquipParticle(world, x, y, z, velocityX, velocityY, velocityZ, spriteProvider);
         }
     }
 }

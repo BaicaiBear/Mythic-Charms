@@ -1,7 +1,6 @@
 {
   "entities": ["player"],
   "slots": [
-    "mythic_charm/mythic_charm",
-    "hand/ring"
+    "mythic_charm/mythic_charm"
   ]
 }

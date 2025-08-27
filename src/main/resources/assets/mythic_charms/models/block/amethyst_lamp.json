@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "mythic_charms:block/amethyst_lamp"
-  }
-}

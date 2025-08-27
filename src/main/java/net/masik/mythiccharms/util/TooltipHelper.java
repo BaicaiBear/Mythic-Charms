@@ -1,10 +1,7 @@
 package net.masik.mythiccharms.util;
 
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.item.TooltipContext;
-import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
-import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.List;

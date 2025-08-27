@@ -10,10 +10,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.RecipeType;
-import net.minecraft.recipe.SmeltingRecipe;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
@@ -73,10 +70,11 @@ public class BlockMixin {
 
         for (ItemStack item : cir.getReturnValue()) {
 
-            Optional<SmeltingRecipe> recipe = world.getRecipeManager().getFirstMatch(RecipeType.SMELTING, new SimpleInventory(item), world);
+//            Optional<SmeltingRecipe> recipe = world.getRecipeManager().getFirstMatch(RecipeType.SMELTING, new SimpleInventory(item), world);
 
-            itemStacks.add(recipe.isPresent() ? recipe.get().getOutput(world.getRegistryManager()): item);
+//            itemStacks.add(recipe.isPresent() ? recipe.get().getOutput(world.getRegistryManager()): item);
 
+            itemStacks.add(item);
         }
 
         cir.setReturnValue(itemStacks);

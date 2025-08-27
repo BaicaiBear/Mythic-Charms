@@ -34,7 +34,7 @@ public class LivingEntityMixin {
 
             TrinketsApi.getTrinketComponent(player).ifPresent(trinkets -> trinkets.forEach((ref, stack) -> {
 
-                if (stack.isIn(TagKey.of(RegistryKeys.ITEM, new Identifier(MythicCharms.MOD_ID, "fragile_charms")))) {
+                if (stack.isIn(TagKey.of(RegistryKeys.ITEM, Identifier.of(MythicCharms.MOD_ID, "fragile_charms")))) {
 
                     // Play break sound
                     SoundHelper.playSoundAtEntity(player, SoundEvents.ENTITY_ITEM_BREAK, 20F);
@@ -43,7 +43,7 @@ public class LivingEntityMixin {
                     ref.inventory().setStack(ref.index(), ModItems.BROKEN_CHARM.getDefaultStack());
 
                     // Give advancement
-                    AdvancementsHelper.grantAdvancement(player, new Identifier(MythicCharms.MOD_ID, "story/broken_charm"));
+                    AdvancementsHelper.grantAdvancement(player, Identifier.of(MythicCharms.MOD_ID, "story/broken_charm"));
 
                 }
 
@@ -55,7 +55,7 @@ public class LivingEntityMixin {
 
     //highBounds
     // increase jump velocity for HB
-    @Inject(method = "getJumpVelocity", at = @At(value = "RETURN"), cancellable = true)
+    @Inject(method = "getJumpVelocity()F", at = @At(value = "RETURN"), cancellable = true)
     private void highBoundsEffectJump(CallbackInfoReturnable<Float> cir) {
 
         LivingEntity entity = (LivingEntity) (Object) this;
@@ -92,19 +92,22 @@ public class LivingEntityMixin {
     }
 
     // lower fall damage for HB
-    @ModifyArg(method = "computeFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;ceil(F)I"), index = 0)
-    private float highBoundsEffectFall(float value) {
-
+    @Inject(method = "computeFallDamage", at = @At("RETURN"), cancellable = true)
+    private void highBoundsEffectFall(float fallDistance, float damageMultiplier, CallbackInfoReturnable<Integer> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
 
-        if (!entity.isPlayer()) return value;
+        if (!entity.isPlayer()) return;
+        if (!CharmHelper.charmHighBoundsEquipped(entity)) return;
 
+        int originalDamage = cir.getReturnValue();
+        int modifiedDamage = originalDamage - 2;
 
-        if (!CharmHelper.charmHighBoundsEquipped(entity)) return value;
+        // 确保不会返回负数伤害
+        if (modifiedDamage < 0) {
+            modifiedDamage = 0;
+        }
 
-
-        return value - 2;
-
+        cir.setReturnValue(modifiedDamage);
     }
 
     //fleetingStrides

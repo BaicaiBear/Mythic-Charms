@@ -322,5 +322,7 @@
     "text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationClimbersPathAndHighBoundsEnabled":"启用勇攀高峰与高远之跃护符组合",
     "text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationEchoingWrathAndBlazingEmbraceEnabled":"启用回响之愤与炽热拥抱护符组合",
     "text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationEchoingWrathAndBattleFuryEnabled":"启用回响之愤与战斗狂怒护符组合",
-    "text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationQuietPresenceAndFeatheredGraceEnabled":"启用静谧存在与优雅羽翼护符组合"
+    "text.config.mythic-charms-config.option.charmCombinationsEnabled.CharmCombinationQuietPresenceAndFeatheredGraceEnabled":"启用静谧存在与优雅羽翼护符组合",
+
+    "enchantment.mythiccharms.eternal_grip": "Eternal Grip"
 }

@@ -16,11 +16,6 @@ public class MythicCharmsConfigModel {
 //        A_CHOICE, ANOTHER_CHOICE;
 //    }
 
-    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
-    public boolean giveCharmiconOnSpawn = true;
-
-    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
-    public boolean requirePatternToCraftCharm = true;
 
     @Nest
     @Sync(Option.SyncMode.OVERRIDE_CLIENT)

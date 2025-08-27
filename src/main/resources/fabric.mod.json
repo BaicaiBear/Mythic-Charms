@@ -22,28 +22,20 @@
 		],
 		"client": [
 			"net.masik.mythiccharms.MythicCharmsClient"
-		],
-		"rei_client": [
-			"net.masik.mythiccharms.compat.rei.MythicCharmsReiPlugin"
-		],
-		"emi": [
-			"net.masik.mythiccharms.compat.emi.MythicCharmsEmiPlugin"
 		]
 	},
 	"mixins": [
 		"mythic-charms.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.14.22",
-		"minecraft": "~1.20.1",
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.1",
 		"java": ">=17",
 		"fabric-api": ">=0.83.0",
 		"owo": ">=0.11.0",
 		"trinkets": ">=0.7.1"
 	},
 	"suggests": {
-		"roughlyenoughitems": ">=12.0",
-		"emi": "1.0",
 		"modmenu": ">=7.0.0"
 	}
 }

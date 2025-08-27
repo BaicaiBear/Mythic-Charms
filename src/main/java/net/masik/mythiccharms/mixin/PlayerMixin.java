@@ -6,7 +6,6 @@ import net.masik.mythiccharms.item.ModItems;
 import net.masik.mythiccharms.particle.ModParticles;
 import net.masik.mythiccharms.util.*;
 import net.minecraft.block.BlockState;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -14,7 +13,6 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
@@ -43,14 +41,14 @@ public class PlayerMixin {
 
         TrinketsApi.getTrinketComponent(player).ifPresent(trinkets -> trinkets.forEach((ref, stack) -> {
 
-            if (stack.isIn(TagKey.of(RegistryKeys.ITEM, new Identifier(MythicCharms.MOD_ID, "fragile_charms")))) {
+            if (stack.isIn(TagKey.of(RegistryKeys.ITEM, Identifier.of(MythicCharms.MOD_ID, "fragile_charms")))) {
 
                 SoundHelper.playSoundAtEntity(player, SoundEvents.ENTITY_ITEM_BREAK, 20F);
 
                 ref.inventory().setStack(ref.index(), ModItems.BROKEN_CHARM.getDefaultStack());
 
                 // Give advancement
-                AdvancementsHelper.grantAdvancement(player, new Identifier(MythicCharms.MOD_ID, "story/broken_charm"));
+                AdvancementsHelper.grantAdvancement(player, Identifier.of(MythicCharms.MOD_ID, "story/broken_charm"));
 
             }
 
@@ -96,16 +94,16 @@ public class PlayerMixin {
             speedModifier *= (float) BattleFuryHelper.getMultiplier(player);
 
         }
-
-        //drownedFreedom combo
-        if (CharmHelper.charmDrownedFreedomEquipped(player) &&
-                CharmHelper.charmCombinationEarthsOrderAndDrownedFreedomEnabled(player) &&
-                player.isSubmergedIn(FluidTags.WATER) &&
-                !EnchantmentHelper.hasAquaAffinity(player)) {
-
-            speedModifier += 5;
-
-        }
+//
+//        //drownedFreedom combo
+//        if (CharmHelper.charmDrownedFreedomEquipped(player) &&
+//                CharmHelper.charmCombinationEarthsOrderAndDrownedFreedomEnabled(player) &&
+//                player.isSubmergedIn(FluidTags.WATER) &&
+//                !EnchantmentHelper.hasAquaAffinity(player)) {
+//
+//            speedModifier += 5;
+//
+//        }
 
         //weightlessFlow combo
         if (CharmHelper.charmWeightlessFlowEquipped(player) &&
